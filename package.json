@@ -1,0 +1,27 @@
+{
+  "name": "saolei",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "node tests/oracle.js && node tests/batch.js",
+    "start": "electron app",
+    "build": "node pack.mjs",
+    "shots": "electron app --shots",
+    "input": "electron app --input"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@fontsource/anton": "^5.3.1",
+    "@resvg/resvg-js": "^2.6.2",
+    "electron": "^45.7.0",
+    "prettier": "^3.10.2",
+    "resedit": "^3.1.1"
+  }
+}

@@ -1,0 +1,9 @@
+node_modules/
+release/
+shots/
+*.log
+*.zip
+batch.txt
+results.txt
+Thumbs.db
+.DS_Store
