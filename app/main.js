@@ -4,7 +4,7 @@ const test =
   (process.argv.includes("--shots") || process.argv.includes("--input"));
 if (test) require("fs").mkdirSync("shots",{recursive:true});
 if (test) app.setPath("userData", require("path").resolve("shots"));
-app.whenReady().then(async () => {
+require("./resources");app.whenReady().then(async () => {
   const win = new BrowserWindow({
     width: 1280,
     height: 760,
@@ -12,7 +12,7 @@ app.whenReady().then(async () => {
     minHeight: 500,
     backgroundColor: "#111014",
     show: !test,
-    webPreferences: { backgroundThrottling: false },
+    webPreferences: { backgroundThrottling: false,preload:require("path").join(__dirname,"preload.js") },
   });
   win.removeMenu();
   let c = win.webContents;
@@ -37,4 +37,5 @@ app.whenReady().then(async () => {
       });
 });
 app.on("window-all-closed", () => app.quit());
+
 
