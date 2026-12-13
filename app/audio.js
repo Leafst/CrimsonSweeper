@@ -16,11 +16,19 @@ function audio() {
     setInterval(sequence, 45);
   }
   ctx.resume();
-if(catalog.media.music){
- if(!bgm){bgm=new Audio(catalog.media.music);bgm.loop=true;bgm.volume=.55}
- if(opt[0])bgm.play().catch(()=>{if($('#errors'))$('#errors').textContent='音乐无法播放'});else bgm.pause()
-}
-  track.gain.setTargetAtTime(opt[0]&&!bgm ? 0.55 : 0, ctx.currentTime, 0.03);
+  if (catalog.media.music) {
+    if (!bgm) {
+      bgm = new Audio(catalog.media.music);
+      bgm.loop = true;
+      bgm.volume = 0.55;
+    }
+    if (opt[0])
+      bgm.play().catch(() => {
+        if ($("#errors")) $("#errors").textContent = "音乐无法播放";
+      });
+    else bgm.pause();
+  }
+  track.gain.setTargetAtTime(opt[0] && !bgm ? 0.55 : 0, ctx.currentTime, 0.03);
 }
 function note(n, t, d, vol, type = "sine", dest = track, slide = 0) {
   let o = type === "noise" ? ctx.createBufferSource() : ctx.createOscillator(),
@@ -97,7 +105,11 @@ function sequence() {
   }
 }
 function fx(kind) {
-  if (!opt[1] || !ctx) return;if(catalog.media[kind]){sample(kind);return}
+  if (!opt[1] || !ctx) return;
+  if (catalog.media[kind]) {
+    sample(kind);
+    return;
+  }
   let t = ctx.currentTime;
   if (kind === "lose") note(250, t, 0.85, 0.24, "noise", ctx.destination);
   ({

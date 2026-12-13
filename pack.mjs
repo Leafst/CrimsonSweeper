@@ -9,6 +9,7 @@ fs.cpSync(dist, out, {
   filter: (p) => !/(electron.exe|default_app.asar)$/.test(p),
 });
 fs.cpSync("app", out + "/resources/app", { recursive: true });
+fs.cpSync("docs", out + "/docs", { recursive: true });
 let exe = pe.NtExecutable.from(fs.readFileSync(dist + "/electron.exe"), {
     ignoreCert: true,
   }),
@@ -36,8 +37,17 @@ for (let vi of Resource.VersionInfo.fromEntries(res.entries)) {
       CompanyName: "",
       InternalName: "CrimsonSweeper",
     });
-  vi.setProductVersion(1, 0, 0, 0);
+  vi.setProductVersion(2, 0, 0, 0);
   vi.outputToResourceEntries(res.entries);
 }
 res.outputResource(exe);
 fs.writeFileSync(out + "/CrimsonSweeper.exe", Buffer.from(exe.generate()));
+
+for (let file of [
+  "README.md",
+  "CHANGELOG.md",
+  "ALGORITHM.md",
+  "TESTS.md",
+  "CUSTOM.md",
+])
+  fs.copyFileSync(file, out + "/" + file);

@@ -31,27 +31,43 @@ function add(j, g, b, v) {
     initial: [...v],
   });
 }
-for (let len of [3, 4])
-  for (let i = 0; i < 5; i++) {
-    let w = 6 + i,
-      g = grid(w, 4, 3),
+
+for (let w of [3, 4])
+  for (let n = 0; n < 300 && bins[w - 2].length < 5; n++) {
+    let g = grid(w, 6 + (n % 3), 4),
       b = new Int8Array(g.n);
-    for (let p of [w - 1, w * 3 + (len === 3 ? 0 : 1), w * 3 + 2]) b[p] = -1;
+    for (let p of [w === 3 ? 0 : 1, 2]) b[p] = -1;
+    for (let k = 0; k < 2;) {
+      let p = Math.floor(rand() * (g.n - 4 * w)) + 4 * w;
+      if (!b[p]) {
+        b[p] = -1;
+        k++;
+      }
+    }
     b.forEach((x, i) => {
       if (!x) b[i] = g.adj[i].filter((p) => b[p] < 0).length;
     });
     let v = b.map((x, p) =>
-      (p >= 3 * w && p < 3 * w + len) || p === w - 1 ? -2 : x,
+      p < w || x < 0 || (p >= 4 * w && rand() < 0.46) ? -2 : x,
     );
-    add(len - 2, g, b, v);
+    add(w - 2, g, b, v);
   }
-for (let w = 5; w <= 9; w++) {
-  let g = grid(w, 4, 1),
+for (let i = 0; i < 100 && bins[4].length < 5; i++) {
+  let g = grid(6, 5, 1 + (i % 3)),
+    p = [0, 8, 12, 16, 27][i % 5],
     b = new Int8Array(g.n),
     v = b.slice().fill(-2);
-  b[1] = -1;
-  for (let p of g.adj[1]) b[p] = 1;
-  v[0] = 1;
+  for (let k = 0; k < g.m;) {
+    let q = g.adj[p][Math.floor(rand() * g.adj[p].length)];
+    if (!b[q]) {
+      b[q] = -1;
+      k++;
+    }
+  }
+  b.forEach((x, i) => {
+    if (!x) b[i] = g.adj[i].filter((p) => b[p] < 0).length;
+  });
+  v[p] = g.m;
   add(4, g, b, v);
 }
 for (let i = 0; i < 300000 && bins.some((b) => b.length < 5); i++) {

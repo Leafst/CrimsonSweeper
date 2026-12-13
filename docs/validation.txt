@@ -1,0 +1,41 @@
+
+> saolei@2.0.0 test
+> node tests/oracle.js && node tests/batch.js
+
+22829 forced cell deductions PASS
+hit, flood, chord, win PASS
+9/9/10 0 10 0,0,0,0,0,0,0,0,0,0 avg ms 0
+9/9/10 1 10 1,0,0,0,0,0,0,0,0,0 avg ms 0.1
+9/9/10 2 120 1,15,0,1,0,0,2,1,0,0 avg ms 2
+9/9/10 3 831 31,0,4,60,1,1,4,3,2,6 avg ms 11.2
+16/16/40 0 10 0,0,0,0,0,0,0,0,0,0 avg ms 0
+16/16/40 1 17 1,1,1,1,1,1,0,1,1,1 avg ms 0.9
+16/16/40 2 77 6,2,17,4,2,5,6,3,1,2 avg ms 4.8
+16/16/40 3 360 7,38,17,31,6,54,16,26,4,7 avg ms 20.6
+30/16/99 0 10 0,0,0,0,0,0,0,0,0,0 avg ms 0
+30/16/99 1 186 4,6,71,4,21,32,2,14,21,8 avg ms 18.3
+30/16/99 2 215 14,84,2,21,108,16,7,56,2,9 avg ms 31.9
+30/16/99 3 455 31,26,51,137,244,76,55,21,45,88 avg ms 77.4
+30/24/150 0 10 0,0,0,0,0,0,0,0,0,0 avg ms 0
+30/24/150 1 332 11,13,128,65,60,12,18,256,66,94 avg ms 72.3
+30/24/150 2 96 21,22,7,23,16,105,13,40,29,55 avg ms 33.1
+30/24/150 3 458 56,104,696,31,120,155,104,118,10,221 avg ms 161.5
+
+> saolei@2.0.0 input
+> electron app --input
+
+
+INPUT PASS
+
+> saolei@2.0.0 v2
+> electron app --v2
+
+
+ready ms 138 working set KB 220020
+[]
+custom, bad JSON, reset PASS
+144 expression selections PASS
+10 chapters & each step playback PASS
+40 puzzle solutions & playback PASS
+loss, flag, undo, hint, retry PASS
+39 shots PASS end working set KB 780804
