@@ -1,0 +1,54 @@
+main{background-size:cover;background-position:center}
+.hero,.poster,.face{background-repeat:no-repeat;cursor:pointer;aspect-ratio:1;transform-origin:bottom center}
+.hero{width:auto;opacity:var(--opacity)}
+.home .bubble{position:absolute;bottom:11%;right:5%;max-width:43%;font-size:1.2em}
+.bubble,.result p{background:white;color:black;padding:.65em 1.1em;border:.22em solid;box-shadow:.35em .3em var(--accent);transform:rotate(-4deg);text-align:center;overflow-wrap:anywhere}
+.bubble:empty{display:none}
+nav{top:44%;gap:1.1vh}
+nav button{font-size:min(3.05vh,2.55vw);padding:.14em .85em}
+nav button:nth-child(6){margin-left:-1.3em}
+nav button:nth-child(5){margin-left:.7em}
+.spread{justify-content:space-evenly}
+.poster{width:min(35vw,56vh);background-color:var(--accent);border:.32em solid black;box-shadow:.4em .4em white;transform:rotate(3deg)}
+.profile,.boardlist{width:53%;background:var(--ink);padding:1.55em;color:white;border:solid .16em;box-shadow:1em .8em var(--accent);transform:rotate(-1deg);max-height:72vh;overflow:auto}
+.profile h2,.boardlist h2{color:var(--accent);font-size:1.55em;margin:.4em 0;letter-spacing:.06em}
+.profile p{font-size:.9em}
+.profile button,.boardlist button,.archive button,.stats button,.mods button{font-size:.83em;margin:.22em;border:2px solid currentColor;padding:.43em .75em}
+.profile .on{background:var(--accent)}
+.boardlist{box-shadow:.7em .7em var(--red);transform:rotate(2deg)}
+.boardlist b{font-size:1.65em}
+.chapters,.adjust{display:grid;grid-template-columns:1fr 1fr;gap:.4em;margin-top:1em}
+.chapters button{text-align:left}
+.chapters b{margin-right:.6em;color:var(--red)}
+dialog{max-width:80vw;max-height:85vh;border:.3em solid black;background:var(--paper);font-weight:bold;box-shadow:.5em .5em var(--red)}
+dialog::backdrop{background:#08070be8}
+dialog .poster{width:min(72vw,77vh);transform:none;border:none}
+dialog button{color:white}
+.scroll{overflow:auto;max-height:100%;overflow-wrap:anywhere}
+.archive .paper,.stats .paper{justify-content:flex-start;width:84%;padding:2% 4%}
+.paper button{color:white}
+.paper button:is(.on,:hover){color:black}
+.row{display:flex;justify-content:space-between;align-items:center;border-bottom:2px dashed;font-size:.84em}
+.badge{display:inline-block;padding:.4em;margin:.25em;background:#dad6d2;font:900 .82em 'Microsoft YaHei'}
+.earned{background:var(--gold);border:2px solid black;transform:rotate(-5deg)}
+.settings .paper{padding:1% 6%;gap:1vh;font-size:.88em}
+.settings button{padding:.32em 1em}
+.adjust{margin:0;gap:.35em 2em}
+.adjust input{width:100%;display:block;accent-color:var(--red)}
+.adjust output{float:right}
+.film{display:flex;background:#201e28}
+#seek{align-self:center;width:100%;accent-color:var(--gold)}
+.target,.safe,.danger{position:relative;outline:3px solid var(--gold);outline-offset:-3px}
+.target:after{content:'➤';position:absolute;left:-.85em;top:-1em;transform:rotate(45deg);color:var(--gold);-webkit-text-stroke:1px black;font-size:1.25em;z-index:2;clip-path:none;background:none}
+.around{box-shadow:inset 0 0 0 2px #26b9bb}
+.safe{background:#13bfb3}.danger{background:#df1144}
+#talk:not(:empty):before{content:none}
+aside .face{width:calc(min(21vw,35vh)*var(--ratio));opacity:var(--opacity);translate:var(--shift) 0;animation:breathe 4s ease-in-out infinite;background-color:var(--accent);outline:2px solid black}
+aside .word{font:italic 900 1.38em 'Microsoft YaHei';background:var(--ink);color:var(--accent);border-left:.5em solid var(--accent);padding:.24em .55em}
+aside #talk{font-size:.78em;max-height:20vh;overflow:auto}
+.result .face{opacity:var(--opacity)}
+.result p{font-size:.9em}
+.game:after{background:radial-gradient(#0004 15%,transparent 18%) 0 0/7px 7px,var(--red)}
+@keyframes breathe{50%{scale:1.014;rotate:-1deg}}
+@media(max-aspect-ratio:1/1){.hero{width:77vw;height:77vw}nav{top:42%}.spread{width:94%}}
+
