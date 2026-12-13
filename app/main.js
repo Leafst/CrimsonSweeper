@@ -38,7 +38,7 @@ app.whenReady().then(async () => {
   await win.loadFile("index.html");
   if (test)
     require(
-      v2test
+      process.env.ART_QA ? "../tests/art" : v2test
         ? "../tests/v2"
         : process.argv.includes("--input")
           ? "../tests/input"
