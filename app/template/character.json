@@ -1,0 +1,22 @@
+{
+  "name": "NOVA · 新星",
+  "bio": "自定义搭档",
+  "color": "#ffcc33",
+  "skins": [
+    {
+      "name": "示例服装",
+      "hero": "portrait.png",
+      "faces": [
+        "portrait.png"
+      ]
+    }
+  ],
+  "lines": {
+    "hello": [
+      "准备出发！"
+    ],
+    "touch": [
+      "我在这里。"
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 {
   "name": "saolei",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "description": "",
   "main": "index.js",
   "directories": {
@@ -11,7 +11,8 @@
     "start": "electron app",
     "build": "node pack.mjs",
     "shots": "electron app --shots",
-    "input": "electron app --input"
+    "input": "electron app --input",
+    "v2": "electron app --v2"
   },
   "keywords": [],
   "author": "",

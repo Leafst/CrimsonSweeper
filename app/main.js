@@ -1,9 +1,16 @@
 const { app, BrowserWindow } = require("electron");
+const v2test = !app.isPackaged && process.argv.includes("--v2");
 const test =
-  !app.isPackaged &&
-  (process.argv.includes("--shots") || process.argv.includes("--input"));
-if (test) require("fs").mkdirSync("shots",{recursive:true});
-if (test) app.setPath("userData", require("path").resolve("shots"));
+  v2test ||
+  (!app.isPackaged &&
+    (process.argv.includes("--shots") || process.argv.includes("--input")));
+if (test) require("fs").mkdirSync("shots", { recursive: true });
+if (test)
+  app.setPath(
+    "userData",
+    require("path").resolve(v2test ? "shots/v2-profile" : "shots"),
+  );
+require("./resources");
 app.whenReady().then(async () => {
   const win = new BrowserWindow({
     width: 1280,
@@ -12,7 +19,10 @@ app.whenReady().then(async () => {
     minHeight: 500,
     backgroundColor: "#111014",
     show: !test,
-    webPreferences: { backgroundThrottling: false },
+    webPreferences: {
+      backgroundThrottling: false,
+      preload: require("path").join(__dirname, "preload.js"),
+    },
   });
   win.removeMenu();
   let c = win.webContents;
@@ -28,7 +38,11 @@ app.whenReady().then(async () => {
   await win.loadFile("index.html");
   if (test)
     require(
-      process.argv.includes("--input") ? "../tests/input" : "../tests/screens",
+      v2test
+        ? "../tests/v2"
+        : process.argv.includes("--input")
+          ? "../tests/input"
+          : "../tests/screens",
     )(win)
       .then(() => app.quit())
       .catch((e) => {
@@ -37,4 +51,3 @@ app.whenReady().then(async () => {
       });
 });
 app.on("window-all-closed", () => app.quit());
-
