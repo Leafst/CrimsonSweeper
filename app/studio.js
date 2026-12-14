@@ -1,13 +1,13 @@
 const notes = [
   "左键翻开，数字 0 会带开周围安全格。",
-  "数字只统计横、竖和斜向相邻的八格。",
-  "右键标记后，核对数字再双击。错旗也会触发翻开。",
-  "上边一排 1-2-1，中间要两雷，两侧各限一雷，所以两端有雷。",
-  "上边一排 1-2-2-1，比较相邻的 1 和 2，新增的一格必是雷。",
-  "在大集合里扣除小集合，剩下的雷数也要相减。",
-  "所有雷都在已知数字周围，其余格都能安全翻开。",
-  "比较两个数字共用的未知格，取两边都允许的雷数。",
-  "分别列出各区可能的雷数，再用总数筛选组合。",
+  "数字表示周围八格中的积水点数。",
+  "右键标记后，核对数字再双击。错误路标也会触发翻开。",
+  "上边一排 1-2-1，中间要两处积水，两侧各限一处积水，所以两端有积水。",
+  "上边一排 1-2-2-1，比较相邻的 1 和 2，新增的一格必是积水。",
+  "在大集合里扣除小集合，剩下的积水点数也要相减。",
+  "所有积水都在已知数字周围，其余格都能安全翻开。",
+  "比较两个数字共用的未知格，取两边都允许的积水点数。",
+  "分别列出各区可能的积水点数，再用总数筛选组合。",
   "尝试相反的假设。如果没有任何布局满足所有数字，就排除它。",
 ];
 let lesson = null,
@@ -23,7 +23,7 @@ let lesson = null,
   tab = 0;
 const badges = [
   "首场胜利",
-  "全程无旗",
+  "不用路标",
   "独立破局",
   "一分钟内",
   "高阶制霸",
@@ -184,7 +184,7 @@ function report() {
 }
 const lessons = [
     "首击与空白",
-    "数字与插旗",
+    "数字与放路标",
     "双击快速展开",
     "1-2-1 组合",
     "1-2-2-1 组合",
@@ -246,7 +246,7 @@ function lab(teaching = false) {
       " / " +
       (teaching
         ? "跟着箭头，亲手完成每一步。"
-        : "任意挑一题。黄色编号已通关。") +
+        : "任意挑一题。金色编号已通关。") +
       "</div></section></article>",
   );
   picture($(".poster"), teaching ? 2 : 6);
@@ -282,8 +282,8 @@ function coord(p) {
 }
 const ops = {
   open: "左击",
-  flag: "右击插旗",
-  undo: "右击撤旗",
+  flag: "右击放路标",
+  undo: "右击撤路标",
   chord: "双击",
   hint: "提示",
 };
@@ -297,9 +297,13 @@ function instruction() {
     if (lesson === 0)
       a = { k: "open", p: 15, why: "新局首击安全，零格会自动展开相邻格" };
     if (lesson === 1)
-      a = { k: "flag", p: 0, why: "数字 1 周围只有左上角未翻，必有一雷" };
+      a = { k: "flag", p: 0, why: "数字 1 周围只有左上角未翻，必有一处积水" };
     if (lesson === 2)
-      a = { k: "chord", p: 5, why: "双击旗数与数字相同的格子，可展开余下邻格" };
+      a = {
+        k: "chord",
+        p: 5,
+        why: "周围路标数等于格子数字时，双击该格，可展开余下邻格",
+      };
   }
   if (!a) return;
   guide = a;
@@ -325,7 +329,7 @@ function answer() {
     steps
       .map((a, i) => "<p>" + pad(i + 1) + "　" + explain(a) + "</p>")
       .join("") +
-    "<p>全部雷位　" +
+    "<p>全部积水点　" +
     Array.from(b.keys())
       .filter((i) => b[i] < 0)
       .map(coord)
@@ -356,7 +360,7 @@ function watch(t) {
       "<i></i>".repeat(g.n) +
       '</div></div><input type="range" id="seek" min="0" max="' +
       t.actions.length +
-      '"></div><aside><b class="word">REPLAY // 02</b><div id="talk"></div><div class="controls">' +
+      '"></div><aside><b class="word">REPLAY / 03</b><div id="talk"></div><div class="controls">' +
       [
         "prev",
         "toggle",
@@ -378,7 +382,7 @@ function watch(t) {
               "下一步",
               rate + " ×",
               "失败前",
-              "完整雷盘",
+              "完整地图",
               "推理分析",
               "从此重试",
               "导出 JSON",
@@ -451,7 +455,7 @@ function inspect() {
     el.onmouseenter = () => ($("#talk").textContent = coord(a.p) + " " + a.why);
   }
   $("#talk").textContent = all.length
-    ? "红框为雷，青框安全。悬停查看依据。"
+    ? "红框为积水，青框安全。悬停查看依据。"
     : "未找到确定步骤。";
 }
 function retry() {
@@ -467,26 +471,15 @@ function retry() {
     null,
     true,
   );
-  if (v.every((x) => x < 0)) say(0, "固定原盘，首格不会重新布雷。", true);
+  if (v.every((x) => x < 0)) say(0, "固定地图，首格不会重新分配积水点。", true);
 }
 function extra(code) {
   let [k, num] = code.split(":"),
     i = +num;
   let f = {
     cast: () => {
-      if (num) {
-        prefs.id = catalog.cast[i].id;
-        prefs.skin = 0;
-        choose();
-      }
       mood = 1;
       wardrobe();
-    },
-    wear: () => {
-      prefs.skin = i;
-      choose();
-      mood = 6;
-      wardrobe("dress");
     },
     face: () => {
       mood = i;

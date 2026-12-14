@@ -17,7 +17,7 @@ app.whenReady().then(async () => {
     height: 760,
     minWidth: 760,
     minHeight: 500,
-    backgroundColor: "#111014",
+    backgroundColor: "#03133e",
     show: !test,
     webPreferences: {
       backgroundThrottling: false,

@@ -285,7 +285,7 @@ aside #talk {
   position: relative;
 }
 .game .zone:before {
-  content: "CRIMSON   /   SWEEPER";
+  content: "MIO / THE UNFINISHED MAP";
   position: absolute;
   color: #ffffff08;
   font: 13vw poster;
@@ -390,4 +390,39 @@ aside #talk {
   top: 0;
   transform: translate(-55%, -45%) rotate(45deg);
   font-size: 0.9em;
+}
+.home .hero {
+  height: min(108vh, 76vw);
+  width: min(86.4vh, 60.8vw);
+  left: auto;
+  right: 2%;
+  bottom: -9%;
+  clip-path: none;
+}
+[data-mood] canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.poster[data-mood],
+.face[data-mood] {
+  background: radial-gradient(
+    ellipse at 45% 35%,
+    #fff2ed,
+    #ed98a9 70%,
+    #b92d51
+  );
+  overflow: hidden;
+  animation: none;
+}
+[data-mood]:not(:has(canvas)) {
+  background-image: url(art/partner.png);
+  background-position: center top;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+[data-mood="11"]:not(:has(canvas)) {
+  background-image: url(art/closed.png);
 }

@@ -489,7 +489,7 @@ aside {
   color: var(--gold);
 }
 .face {
-  background: url(art/faces.png) no-repeat;
+  background: none;
   background-size: 300% 203%;
   aspect-ratio: 1.015;
   max-height: 39vh;
@@ -668,7 +668,7 @@ aside {
   height: 96%;
   aspect-ratio: 1;
   top: 3%;
-  background: url(art/icon.svg) center/contain no-repeat;
+  background: url(art/compass.svg) center/contain no-repeat;
   transform: rotate(19deg);
 }
 .modes > button:first-child:after {

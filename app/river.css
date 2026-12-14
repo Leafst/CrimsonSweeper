@@ -1,0 +1,623 @@
+:root {
+  --night: #122e39;
+  --ivory: #fff5df;
+  --peach: #ffc695;
+  --serif: "STZhongsong", "SimSun", serif;
+}
+main {
+  background: linear-gradient(125deg, #193b48, #102633);
+  --ink: #142d39;
+  --gold: #ffcf99;
+  --red: #bf4856;
+  --accent: #ffb991;
+}
+main:before,
+main:after,
+.game .zone:before,
+.result:before {
+  display: none;
+}
+main.home,
+main.journal,
+.game,
+main.cast {
+  background: url(art/river.png) center/cover;
+}
+main:is(.home, .journal, .game, .cast):before {
+  display: block;
+  clip-path: none;
+  background:
+    linear-gradient(90deg, #061e2bd9, #08232f88 35%, transparent 65%),
+    linear-gradient(0deg, #05182066, transparent 32%);
+}
+main.home,
+main.journal {
+  color: var(--ivory);
+}
+.mast {
+  position: absolute;
+  left: 8%;
+  top: 10%;
+}
+.kicker,
+.edition,
+.bar,
+.home small,
+.journal small {
+  font:
+    600 0.65em "Segoe UI",
+    "Microsoft YaHei";
+  letter-spacing: 0.18em;
+  color: var(--peach);
+}
+.kicker {
+  letter-spacing: 0.39em;
+}
+.mast h1 {
+  font: 700 4.45em/1.25 var(--serif);
+  text-shadow: 0 4px 16px #011a27aa;
+  letter-spacing: 0.075em;
+  margin: 0.08em 0;
+  background: none;
+  box-shadow: none;
+  transform: none;
+  padding: 0;
+}
+.edition {
+  display: flex;
+  align-items: center;
+  gap: 1.3em;
+  font-size: 0.72em;
+}
+.edition:before {
+  content: "";
+  height: 1px;
+  width: 4em;
+  background: currentColor;
+}
+.home nav {
+  left: 8%;
+  top: 39%;
+  width: min(31vw, 52vh);
+  transform: none;
+  gap: 0.3vh;
+}
+.home nav button,
+.journal .sheet button {
+  width: 100%;
+  padding: 0 1.05em;
+  height: 7.1vh;
+  letter-spacing: 0.13em;
+  box-shadow: none;
+  outline: none;
+  -webkit-text-stroke: 0;
+  font: 500 1em "Microsoft YaHei";
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #ffe5c038;
+  transform: none;
+  background: transparent;
+  margin: 0;
+  color: var(--ivory);
+  transition:
+    background 0.22s,
+    color 0.22s;
+}
+.home nav button:first-child {
+  font-weight: 700;
+  height: 8.3vh;
+  margin-bottom: 0.6vh;
+  background: #bd4653;
+  border-radius: 0.25em;
+}
+.home nav button.current,
+.journal .sheet button:is(:focus-visible, :hover):enabled {
+  background: var(--ivory);
+  color: var(--night);
+  border-radius: 0.25em;
+}
+.home nav button.current small,
+.journal button:is(:focus-visible, :hover):enabled small {
+  color: #9f4242;
+}
+.home nav .unread small:before {
+  content: "◆ ";
+  color: #f97f78;
+}
+.bar {
+  position: absolute;
+  left: 8%;
+  bottom: 5%;
+  font-size: 0.6em;
+  letter-spacing: 0.075em;
+  color: #fff7e4ce;
+}
+.leave {
+  position: absolute;
+  top: 4vh;
+  right: 3vw;
+  background: #092431a6;
+  border: 1px solid #fff6;
+  border-radius: 2em;
+  font-size: 0.73em;
+  font-weight: 500;
+}
+main:is(.home, .journal) .hero {
+  width: min(91vh, 61vw);
+  height: min(113.75vh, 76.25vw);
+  bottom: min(-14.5vh, 0px);
+  right: 4%;
+  left: auto;
+  clip-path: none;
+  filter: drop-shadow(0 5px 22px #33142750);
+  animation: none;
+}
+.journal .hero {
+  right: 0 !important;
+  pointer-events: none;
+}
+.greeting {
+  position: absolute;
+  bottom: 8%;
+  left: 53%;
+  width: 40%;
+  padding: 1em 1.4em;
+  border-radius: 0.55em;
+  border: 1px solid #fad8a65c;
+  background: linear-gradient(110deg, #102938f5, #19313de3);
+  box-shadow: 0 10px 45px #10202745;
+  pointer-events: none;
+}
+.greeting strong {
+  font: 700 1.15em var(--serif);
+  color: var(--peach);
+}
+.home .greeting .bubble,
+.spread .bubble {
+  position: static;
+  color: white;
+  transform: none;
+  text-align: left;
+  box-shadow: none;
+  max-width: none;
+  font: 400 0.94em/1.65 "Microsoft YaHei";
+  background: none;
+  padding: 0.4em 0 0;
+  border: none;
+}
+.sun {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.sun:after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background:
+    radial-gradient(circle, #fff8bc 1px, transparent 2px) 0 0 / 133px 217px,
+    radial-gradient(circle, #fffacb88 1px, transparent 3px) 55px 22px / 263px
+      167px;
+  opacity: 0.6;
+  animation: float 25s infinite linear;
+}
+@keyframes float {
+  to {
+    transform: translate(133px, -217px);
+  }
+}
+.still .sun {
+  display: none;
+}
+.journal .sheet {
+  position: absolute;
+  z-index: 1;
+  top: 8%;
+  left: 6%;
+  width: 43%;
+  height: 84%;
+  padding: 4vh 3vw;
+  overflow: auto;
+  border: 1px solid #fff4;
+  border-radius: 0.7em;
+  background: #102a36f2;
+}
+.sheet h2 {
+  font: 700 2.2em var(--serif);
+  margin: 0.45em 0;
+}
+.sheet p {
+  font: 400 0.81em/1.7 "Microsoft YaHei";
+  color: #d6dcd7;
+}
+.sheet h3 {
+  margin: 1.3em 0 0.45em;
+  color: var(--peach);
+}
+.line {
+  font: 400 1em/1.8 "Microsoft YaHei";
+  margin-bottom: 1em;
+}
+.journal .sheet button {
+  font-size: 0.94em;
+  height: auto;
+  min-height: 7.3vh;
+  text-align: left;
+  letter-spacing: 0.02em;
+}
+.sheet button:disabled {
+  opacity: 0.52;
+  cursor: default;
+}
+main.game:before {
+  background: #0b2631a8;
+  backdrop-filter: blur(7px);
+}
+.game .desk {
+  background: radial-gradient(ellipse at 50% 40%, #224250eb, #0c222dfc);
+  padding: 0 2.2vw;
+}
+.game .hud {
+  background: none;
+  border-bottom: 1px solid #fff3;
+  padding: 0 1vw;
+}
+.game .hud b {
+  font: 600 1.2em Consolas;
+  transform: none;
+  color: #ffce9b;
+}
+.game #board {
+  background: #102831;
+  box-shadow:
+    0 0 0 5px #102833,
+    0 0 0 6px #cae0dd6b,
+    0 18px 40px #00101a88;
+}
+.game #board .closed,
+.game #board .flag {
+  background: #476576;
+  border-color: #233e4e;
+  border-radius: 9%;
+  box-shadow:
+    inset 0 2px #a4c4cc55,
+    inset 0 -3px #20394899;
+}
+.game #board :is(.closed, .flag):hover {
+  background: #7494a1;
+}
+.game #board .mark,
+.game #board .target {
+  outline: 3px solid #ffda48;
+  outline-offset: -3px;
+  z-index: 1;
+}
+.game aside {
+  gap: 1.45vh;
+  background: linear-gradient(180deg, #102b3677, #112732f7 66%);
+  padding: 0 2.1vw;
+}
+.game aside .word {
+  transform: none;
+  text-shadow: none;
+  background: none;
+  font: 700 1.29em var(--serif);
+  padding: 0;
+  color: var(--peach);
+  border: none;
+}
+.word small {
+  font: 400 0.59em "Microsoft YaHei";
+  color: white;
+}
+.word button {
+  font: 500 0.56em "Microsoft YaHei";
+  float: right;
+  border: 1px solid #ffdaaf80;
+  border-radius: 2em;
+}
+.game aside .face {
+  background: none;
+  box-shadow: none;
+  outline: none;
+  border: none;
+  transform: none;
+  mask-image: linear-gradient(black 84%, transparent);
+  width: calc(min(24vw, 39vh) * var(--ratio));
+}
+.game #talk,
+.result p,
+.spread .bubble {
+  padding: 0.85em 1em;
+  transform: none;
+  border: none;
+  border-radius: 0.55em;
+  box-shadow: none;
+  background: #ffefd9;
+  color: #173340;
+  font: 500 0.84em/1.6 "Microsoft YaHei";
+  min-height: 10vh;
+}
+#route {
+  font: 400 0.72em "Microsoft YaHei";
+  color: var(--ivory);
+}
+#route progress {
+  width: 100%;
+  display: block;
+  accent-color: #ffba82;
+  height: 0.55em;
+  margin: 0.6em 0;
+}
+.controls button,
+.profile button,
+#overlay button,
+.boardlist button {
+  border: 1px solid #fff4;
+  border-radius: 0.4em;
+  font-weight: 500;
+}
+.controls button:first-child {
+  background: #b24552;
+  color: white;
+}
+#overlay:not(:empty) {
+  background: #0a202cda;
+  z-index: 3;
+}
+.game .result {
+  background:
+    linear-gradient(100deg, #0f2632b0, #102936f5),
+    url(art/river.png) center/cover;
+}
+.game .result .face,
+.poster[data-mood] {
+  background: linear-gradient(#ffffff17, #ffdeba65);
+  border: none;
+  outline: 1px solid #fff5;
+  border-radius: 1em;
+  box-shadow: none;
+  transform: none;
+  filter: none;
+}
+.game .result b {
+  font: 500 3.4em poster;
+  letter-spacing: 0.07em;
+  transform: none;
+  text-shadow: none;
+  -webkit-text-stroke: 0;
+  color: var(--peach);
+}
+.game .result h2 {
+  transform: none;
+  background: none;
+}
+.game .result p {
+  min-height: auto;
+  margin: 1em auto;
+  max-width: 29em;
+}
+#overlay button {
+  font-size: 0.88em;
+}
+header,
+header h1,
+header button,
+.profile,
+.boardlist,
+.paper,
+.modes,
+.sizes button {
+  transform: none;
+  box-shadow: none;
+}
+header h1,
+.profile,
+.boardlist {
+  border-radius: 0.45em;
+  border: 1px solid #fff3;
+  background: #112b37f5;
+  box-shadow: none;
+  transform: none;
+}
+.profile p {
+  font-weight: 400;
+  line-height: 1.7;
+}
+.spread .bubble {
+  max-width: min(35vw, 56vh);
+  min-height: 0;
+  margin-top: 1em;
+}
+.cast .poster {
+  box-shadow: none;
+}
+main.cast:before {
+  background: #0a2332a6;
+}
+@media (max-aspect-ratio: 3/2) {
+  main:is(.home, .journal) .hero {
+    bottom: -4%;
+    right: 0;
+  }
+  .home nav,
+  .mast,
+  .bar {
+    left: 6%;
+  }
+  .home nav {
+    width: 36vw;
+  }
+}
+@media (max-aspect-ratio: 6/5) {
+  main:is(.home, .journal) .hero {
+    bottom: 0;
+  }
+  .greeting {
+    width: 46%;
+    left: 51%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sun {
+    display: none;
+  }
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+main:not(.home, .journal, .game, .cast, .film) {
+  background:
+    linear-gradient(110deg, #0a2231f7, #102a369c),
+    url(art/river.png) center/cover;
+}
+article:not(.result),
+.game .help,
+.film .help,
+.film .word,
+.film #talk,
+.film .hud b {
+  transform: none;
+  box-shadow: none;
+}
+.film {
+  background: #102733;
+}
+.film #board {
+  box-shadow:
+    0 0 0 3px #081a24,
+    0 0 0 4px #ffd8ad66;
+}
+.film .word {
+  font-size: 1.1em;
+}
+.film .word,
+.film #talk {
+  background: var(--ivory);
+  color: #103444;
+  text-shadow: none;
+  border: none;
+  border-radius: 0.35em;
+}
+.select .sizes button,
+.select .modes button,
+.select .custom,
+.select .modes p,
+.paper {
+  border-radius: 0.45em;
+  border: 1px solid #fff4;
+  box-shadow: none;
+}
+.select .sizes button:not(.on) b {
+  color: #ffa693;
+}
+.select .modes p,
+.select .custom {
+  font-weight: 400;
+}
+.select .sizes button:hover b {
+  color: #943743;
+}
+.settings .paper {
+  height: 72vh;
+  overflow: auto;
+  justify-content: safe center;
+}
+.settings .paper button {
+  border-radius: 0.35em;
+}
+.settings button:is(.on, :hover) {
+  background: #f8d4aa;
+}
+.settings .paper label {
+  font-size: 0.93em;
+}
+.game .controls button:hover,
+.controls button:focus-visible,
+.game .word button:hover {
+  background: var(--ivory);
+  color: var(--night);
+}
+.game .word button[aria-pressed="true"] {
+  background: var(--ivory);
+  color: var(--night);
+}
+.game aside #talk:empty {
+  background: #ffffff0b;
+  display: grid;
+  place-items: center;
+  color: #fff9;
+}
+.game aside #talk:empty:after {
+  content: "·　·　·";
+}
+.game .result button[data-a="journal"] {
+  display: block;
+  margin: 0.6em auto;
+  background: #a93a4e;
+  color: white;
+}
+.game .result button[data-a="journal"]:hover {
+  background: #872539;
+}
+@media (min-aspect-ratio: 2/1) {
+  .home .hero {
+    right: 11% !important;
+  }
+  .game aside {
+    font-size: 0.9em;
+  }
+}
+@media (max-height: 540px) {
+  .settings .paper {
+    font-size: 0.78em;
+  }
+  .game aside {
+    gap: 0.9vh;
+  }
+  .game .controls {
+    margin-top: 0;
+  }
+  .game .controls button {
+    padding: 0.6em 0.1em;
+  }
+}
+.journal[data-chapter="2"]:before {
+  background: linear-gradient(100deg, #08243adb, #3d638c7a);
+  backdrop-filter: saturate(0.66);
+}
+.journal:is([data-chapter="3"], [data-chapter="4"]):before {
+  background:
+    linear-gradient(110deg, #182234de, #61364c44),
+    linear-gradient(0deg, #c055454d, transparent);
+  backdrop-filter: sepia(0.27);
+}
+.journal[data-chapter="2"] .hero {
+  filter: brightness(0.89) saturate(0.87);
+}
+.journal:is([data-chapter="3"], [data-chapter="4"]) .hero {
+  filter: sepia(0.12) saturate(1.17);
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.still) .journal[data-chapter="2"]:after {
+    display: block;
+    clip-path: none;
+    opacity: 0.3;
+    background: repeating-linear-gradient(
+      105deg,
+      transparent 0 23px,
+      #d9ecff33 24px,
+      transparent 25px 54px
+    );
+    mask-image: linear-gradient(90deg, transparent 50%, black);
+    animation: rain 2s linear infinite;
+  }
+}
+@keyframes rain {
+  to {
+    background-position: -224px 0;
+  }
+}

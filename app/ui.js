@@ -38,42 +38,30 @@ const btn = (a, l, c = "") =>
 const tag = (i) => levels[mode] + " · " + names[i] + " " + sizes[i].join("×");
 function scene(p, html) {
   if (page === "film") halt();
+  const changed = page !== p;
   page = p;
+  delete root.dataset.chapter;
   backdrop(p);
   root.className = p;
   root.innerHTML = html;
   document.body.className = opt[2] ? "" : "still";
+  if (
+    changed &&
+    opt[2] &&
+    !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+    !document.hidden
+  ) {
+    const wipe = document.createElement("div");
+    wipe.className = "wipe";
+    root.append(wipe);
+    wipe.onanimationend = wipe.onanimationcancel = () => wipe.remove();
+    if (!wipe.getAnimations().length) wipe.remove();
+  }
 }
 function home() {
   saveTape("中断");
   stop();
-  scene(
-    "home",
-    '<div class="slash"></div>' +
-      (opt[3]
-        ? '<div class="hero"></div><div class="bubble"></div>'
-        : '<strong class="ghost">CS</strong>') +
-      '<section class="brand"><img src="art/logo.png"><em>CRIMSON SWEEPER</em></section><nav>' +
-      ["开始游戏", "挑战课堂", "搭档档案", "战绩档案", "系统设置", "退出游戏"]
-        .map((n, i) =>
-          btn(
-            ["select", "lab", "cast", "history", "settings", "quit"][i],
-            "<small>0" +
-              (i + 1) +
-              "</small>" +
-              n +
-              "<b>" +
-              ["PLAY", "TRAINING", "PARTNER", "RECORDS", "OPTIONS", "EXIT"][i] +
-              "</b>",
-          ),
-        )
-        .join("") +
-      "</nav><footer>CS / 02　 ★　 OFFLINE EDITION <span>F11　全屏　　↑ ↓　选择　　ENTER　确认</span></footer>",
-  );
-  $("nav button").focus();
-  picture($(".hero"), 1, true);
-  if ($(".hero")) $(".hero").onclick = interact;
-  speak("hello", true);
+  riverHome();
 }
 function head(c, e) {
   return (
@@ -84,72 +72,6 @@ function head(c, e) {
     "</b></h1>" +
     btn("home", "返回　ESC") +
     "</header>"
-  );
-}
-function select() {
-  saveTape("中断");
-  scene(
-    "select",
-    head("作战选择", "MISSION SELECT") +
-      '<article><section class="modes">' +
-      btn("t1", "<b>NO GUESS</b>无猜模式", mode ? "on" : "") +
-      btn("t0", "<b>CLASSIC</b>经典模式", !mode ? "on" : "") +
-      '<div class="tiers">' +
-      (mode
-        ? [1, 2, 3]
-            .map((i) => btn("t" + i, levels[i], mode === i ? "on" : ""))
-            .join("")
-        : "") +
-      "</div><p>" +
-      [
-        "随机布雷，僵局时相信你的直觉。",
-        "基础数字与简单差集推理。",
-        "需要重叠约束、连续差集或全局计数。",
-        "必须动用分区枚举，排除矛盾解。",
-      ][mode] +
-      "</p>" +
-      btn("play", "出击　 /　 START　▶", "go") +
-      '</section><section class="sizes">' +
-      sizes
-        .map(([x, y, m], i) =>
-          btn(
-            "d" + i,
-            "<b>0" +
-              (i + 1) +
-              "</b>" +
-              names[i] +
-              "<span>" +
-              x +
-              " × " +
-              y +
-              "　/　" +
-              m +
-              " 雷</span><small>BEST　" +
-              (records.times[tag(i)] != null
-                ? score(records.times[tag(i)])
-                : "--:--") +
-              "</small>",
-            i === diff ? "on" : "",
-          ),
-        )
-        .join("") +
-      '<div class="custom">' +
-      (diff === 4
-        ? ["宽", "高", "雷"]
-            .map(
-              (n, i) =>
-                n +
-                ' <input type="number" min="' +
-                (i === 2 ? 1 : 4) +
-                '" max="' +
-                [40, 30, 1199][i] +
-                '" value="' +
-                sizes[4][i] +
-                '">',
-            )
-            .join("　")
-        : "左键翻开　 /　右键标记　 /　双击数字展开") +
-      "</div></section></article>",
   );
 }
 document.oninput = () => {
@@ -168,7 +90,9 @@ document.oninput = () => {
     m < w * h
   ) {
     sizes[4] = [w, h, m];
-    $(".sizes .on span").textContent = w + " × " + h + "　/　" + m + " 雷";
+    refreshSurvey();
+    $(".modes p").textContent = descriptions[mode];
+    $(".sizes .on span").textContent = w + " × " + h + "　/　" + m + " 处积水";
     $(".sizes .on small").textContent =
       "BEST　" +
       (records.times[tag(4)] != null ? score(records.times[tag(4)]) : "--:--");
@@ -184,7 +108,7 @@ function settings() {
         "游戏音效　 SFX",
         "动态效果　 MOTION",
         "角色立绘　 PARTNER",
-        "互动台词　 VOICE TEXT",
+        "互动台词　 DIALOGUE",
       ]
         .map((n, i) =>
           btn(
@@ -272,9 +196,9 @@ function run(again = false, custom = null) {
       esc(title) +
       '</strong><b id="time">00:00</b></div><div class="zone"><div id="board">' +
       "<i></i>".repeat(g.n) +
-      '</div></div><div class="help">左键 翻开　　 右键 插旗　　 双击 展开　　 F11 全屏</div></div><aside><b class="word">REI <span>//</span> 01</b>' +
+      '</div></div><div class="help">左键 探路　　 右键 路标　　 双击 展开　　 F11 全屏</div></div><aside><b class="word">澪</b>' +
       (opt[3] ? '<div class="face"></div>' : "") +
-      '<div id="talk"></div><div class="controls">' +
+      '<div id="talk" role="status"></div><div id="route"></div><div class="controls">' +
       btn("hint", "提示　 H") +
       btn("new", "新局　 F2") +
       btn("pause", "暂停　 ESC") +
@@ -283,7 +207,7 @@ function run(again = false, custom = null) {
   );
   resize();
   paint();
-  $(".word").textContent = actor.name;
+  companionTools();
   if ($("aside .face")) $("aside .face").onclick = interact;
   speak("new", true);
   if (custom) {
@@ -366,7 +290,7 @@ function generate(i) {
   phase = "wait";
   const msg = (n) =>
     ($("#overlay").innerHTML =
-      "<section><h2>正在验证雷盘　#" +
+      "<section><h2>正在校验地图　#" +
       n +
       "</h2>" +
       btn("new", "取消　F2") +
@@ -400,11 +324,15 @@ function now() {
 }
 function say(i, line, force = false) {
   picture($("aside .face"), [0, 2, 4, 6, 9, 10][i]);
-  $("#talk").textContent = opt[4] || force ? line : "";
+  if (force) $("#talk").dataset.notice = "1";
+  else delete $("#talk").dataset.notice;
+  $("#talk").textContent = (opt[4] && !prefs.quiet) || force ? line : "";
 }
 function move(targets, center = null, first = false) {
   if (!targets.length) return;
   stop();
+  if ($("#talk").dataset.notice && lesson == null) $("#talk").textContent = "";
+  delete $("#talk").dataset.notice;
   logAction(center == null ? "open" : "chord", center ?? targets[0]);
   let r = openCells(g, b, v, targets);
   hit = r.hit;
@@ -429,6 +357,7 @@ function move(targets, center = null, first = false) {
       ]);
       a.log.length = Math.min(100, a.log.length);
       localStorage.records = JSON.stringify(a);
+      advanceRiver();
     }
     paint();
     fx(phase);
@@ -449,7 +378,8 @@ function move(targets, center = null, first = false) {
           page === "game" &&
           phase === "live" &&
           original === tape &&
-          tape.actions.length === 1
+          tape.actions.length === 1 &&
+          !$("#talk").dataset.notice
         )
           speak("chain", true);
       }, 2100);
@@ -487,7 +417,9 @@ function paint() {
               : "n" + x;
     el.textContent = x > 0 ? x : "";
   });
-  $("#remaining").textContent = "MINES　" + (phase === "win" ? 0 : g.m - flags);
+  updateRoute();
+  $("#remaining").textContent =
+    "积水余量　" + (phase === "win" ? 0 : g.m - flags);
 }
 function endScreen(event) {
   let win = phase === "win";
@@ -497,9 +429,9 @@ function endScreen(event) {
     '">' +
     (opt[3] ? '<div class="face"></div>' : "") +
     "<div><b>" +
-    (win ? "VICTORY" : "GAME OVER") +
+    (win ? "MAPPED!" : "TRY AGAIN") +
     "</b><h2>" +
-    (win ? "雷区清空" : "行动失败") +
+    (win ? "踏勘完成" : "遇到积水") +
     "　" +
     score(elapsed) +
     "</h2>" +
@@ -510,10 +442,12 @@ function endScreen(event) {
     btn("review", "复盘") +
     btn("home", "主页") +
     "</div></section>";
+  if (win && opt[3]) showCelebration();
   picture($(".result .face"), event === "losses" ? 8 : win ? 9 : 10);
-  if (opt[4]) {
+  if (!replay && riverReady()) $(".result h2").after(storyButton());
+  if (opt[4] && !prefs.quiet) {
     let p = document.createElement("p");
-    p.textContent = quote(event);
+    p.textContent = afterGame(event);
     $(".result h2").after(p);
   }
 }
@@ -525,6 +459,7 @@ function pause() {
     $("#overlay").innerHTML =
       "<section><h2>暂 停　 /　 PAUSE</h2>" +
       btn("pause", "继续 ESC") +
+      btn("views", "场景切换") +
       btn("new", "新局 F2") +
       (b ? btn("again", "重玩") : "") +
       btn("home", "主页") +
@@ -552,7 +487,7 @@ function requestHint() {
   used = true;
   let action = logAction("hint", -1);
   speak("hint", true);
-  let intro = opt[4] ? $("#talk").textContent + " " : "";
+  let intro = opt[4] && !prefs.quiet ? $("#talk").textContent + " " : "";
   worker = new Worker("worker.js");
   worker.onmessage = ({ data: { hint: a } }) => {
     stop();
@@ -567,7 +502,7 @@ function requestHint() {
       intro +
         a.why +
         "。黄框" +
-        (a.mine ? "必为雷。" : v[a.p] === -1 ? "旗子插错了。" : "可安全翻开。"),
+        (a.mine ? "有积水。" : v[a.p] === -1 ? "路标放错了。" : "可安全翻开。"),
       true,
     );
     fx("hint");
@@ -580,13 +515,13 @@ setInterval(() => {
 function act(a) {
   audio();
   fx("tap");
-  if (extra(a)) return;
+  if (riverAction(a) || extra(a)) return;
   if (/^t\d/.test(a)) {
     mode = +a[1];
-    select();
+    select(a);
   } else if (/^d\d/.test(a)) {
     diff = +a[1];
-    select();
+    select(a);
   } else if (/^o\d/.test(a)) {
     opt[a[1]] = !opt[a[1]];
     localStorage.opt = JSON.stringify(opt);
@@ -607,7 +542,8 @@ function act(a) {
         m < 1 ||
         m >= x * y
       ) {
-        $(".modes p").textContent = "宽 4–40，高 4–30，雷数至少 1 且小于格数。";
+        $(".modes p").textContent =
+          "宽 4–40，高 4–30，积水点数至少 1 且小于格数。";
         return;
       }
       sizes[4] = [x, y, m];
@@ -638,15 +574,26 @@ document.oncontextmenu = (e) => e.preventDefault();
 document.onkeydown = (e) => {
   if (e.repeat) return;
   if ($("dialog[open]")) return;
+  if (
+    page === "game" &&
+    phase === "win" &&
+    e.code === "KeyV" &&
+    $(".celebration")
+  ) {
+    viewMemory(victoryIndex, true);
+    return;
+  }
   if (page === "home" && ["ArrowUp", "ArrowDown"].includes(e.key)) {
+    e.preventDefault();
     let list = [...document.querySelectorAll("nav button")];
     list[
-      (list.indexOf(document.activeElement) +
+      (list.indexOf($("nav .current")) +
         (e.key === "ArrowUp" ? list.length - 1 : 1)) %
         list.length
     ].focus();
   }
   if (e.key === "Escape") {
+    if (page === "journal") return journalExit();
     if (page === "film") {
       archive();
       return;

@@ -42,7 +42,7 @@ function infer(g, v, limit = 3) {
     for (let p of g.adj[i])
       if (v[p] === -2) a.push(p);
       else if (v[p] === -1) k--;
-    add(a, k, xy(i) + " 周围剩 " + a.length + " 格，需 " + k + " 雷");
+    add(a, k, xy(i) + " 周围剩 " + a.length + " 格，需 " + k + " 处积水");
   }
   const result = (level) => ({ level, moves: [...out.values()] });
   if (out.size) return result(1);
@@ -67,30 +67,30 @@ function infer(g, v, limit = 3) {
             s.why.split(" ")[0] +
             " 公共区必有 " +
             lo +
-            " 雷";
+            " 处积水";
           for (let [a, k] of [
             [x, r.k - lo],
             [y, s.k - lo],
             [both, lo],
           ]) {
             if (simple)
-              emit(a, k, why + "，差集 " + a.length + " 格含 " + k + " 雷");
+              emit(a, k, why + "，差集 " + a.length + " 格含 " + k + " 处积水");
             else if (rules.length < 450)
-              add(a, k, why + "，该组 " + a.length + " 格含 " + k + " 雷");
+              add(a, k, why + "，该组 " + a.length + " 格含 " + k + " 处积水");
           }
         }
     }
   }
   pairs(true);
   if (out.size || limit === 1) return result(1);
-  emit(unknown, left, "全盘剩 " + unknown.length + " 格，需 " + left + " 雷");
+  emit(unknown, left, "全图剩 " + unknown.length + " 格，需 " + left + " 处积水");
   pairs(false);
   for (let { a, k } of rules)
     if (left === k || left - k === unknown.length - a.length)
       emit(
         unknown.filter((p) => !a.includes(p)),
         left - k,
-        "全盘剩 " + left + " 雷，扣除已知区域的 " + k + " 雷",
+        "全图剩 " + left + " 处积水，扣除已知区域的 " + k + " 处积水",
       );
   if (out.size || limit === 2) return result(2);
   // Connected components of the original frontier. Bucket possible values by mine count.
@@ -163,7 +163,7 @@ function infer(g, v, limit = 3) {
     parts.length +
     " 个边界分区并核对余下 " +
     left +
-    " 雷，所有可行解一致";
+    " 处积水，所有可行解一致";
   for (let part of parts) {
     let other = sums(part),
       masks = new Uint8Array(part.order.length);

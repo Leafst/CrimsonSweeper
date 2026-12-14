@@ -1,0 +1,353 @@
+main.select {
+  background:
+    linear-gradient(114deg, #00113af2 0 40%, #0043dfc9 40% 41%, #001a62db 41%),
+    url(art/sakura.png) center/cover;
+}
+.select header {
+  height: 17vh;
+}
+.select .survey {
+  height: 73vh;
+  align-items: stretch;
+  margin: 0 auto;
+  width: 86%;
+  gap: 5%;
+}
+.survey .modes {
+  width: 39%;
+  gap: 1.5vh;
+  justify-content: flex-start;
+}
+.survey .sizes {
+  gap: 1.15vh;
+  justify-content: flex-start;
+}
+.mapCard {
+  height: 32vh;
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  isolation: isolate;
+  overflow: hidden;
+  clip-path: polygon(0 0, 100% 0, 95% 100%, 0 100%);
+}
+.mapCard:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(#fff3 1px, transparent 1px) 0 0/100%
+      calc(100% / var(--rows)),
+    linear-gradient(90deg, #fff3 1px, transparent 1px) 0 0 /
+      calc(100% / var(--cols)) 100%,
+    linear-gradient(0deg, #001449ef, transparent 65%);
+  z-index: -1;
+}
+.mapCard strong,
+.mapReadout {
+  position: absolute;
+  left: 6%;
+  bottom: 19%;
+  font-size: 1.55em;
+  text-shadow: 0 2px 6px navy;
+}
+.mapReadout {
+  bottom: 6%;
+  font: 600 0.79em "Microsoft YaHei";
+  color: var(--ice);
+}
+.mapCard svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 77%;
+  fill: none;
+  stroke: white;
+  stroke-width: 3;
+  filter: drop-shadow(1px 1px 2px #052561);
+}
+.mapCard path {
+  stroke-dasharray: 1;
+  animation: trace 0.62s ease-out;
+}
+.mapCard circle {
+  fill: var(--red);
+}
+@keyframes trace {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+.stepTitle {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  height: 5vh;
+  letter-spacing: 0.11em;
+}
+.stepTitle b {
+  font: 1.4em poster;
+  color: var(--ice);
+}
+.stepTitle em {
+  margin-left: auto;
+  color: #95d2ff;
+  font-size: 0.74em;
+}
+.switches {
+  display: flex;
+  gap: 3%;
+}
+.switches button {
+  flex: 1;
+  padding: 0.6em 0;
+}
+.switches b {
+  font-size: 0.84em;
+  display: inline;
+  color: inherit;
+}
+.survey .tiers {
+  margin: 0;
+  min-height: 5vh;
+  align-items: center;
+}
+.survey .modes p {
+  margin: 0;
+  border-left: 0.2em solid var(--ice);
+  line-height: 1.5;
+  background: #00134199;
+}
+.survey .sizes button:not(.go) {
+  height: 8vh;
+  font-size: 0.96em;
+  padding: 0 1.25em;
+  background: #031343e8;
+  border-left: 0.28em solid #1177ef;
+  transition:
+    background 0.17s,
+    translate 0.2s;
+}
+.survey .sizes button:not(.go):is(.on, :hover, :focus-visible) {
+  background: var(--ice);
+  color: #021344;
+  translate: -0.65em 0;
+  border-left-color: var(--red);
+}
+.select .survey .sizes button b {
+  color: #58f7ff;
+  font-size: 1.4em;
+}
+.select .survey .sizes button:is(.on, :hover, :focus-visible) b {
+  color: #073db7;
+}
+.survey .sizes span {
+  font-weight: 500;
+  text-align: right;
+}
+.survey .sizes small {
+  text-align: right;
+}
+.survey .custom {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  background: #01184daf;
+  height: 6vh;
+  font-size: 0.78em;
+  padding: 0.2em;
+}
+.survey .go {
+  background: linear-gradient(113deg, #ff235b 0 66%, #bd1149 66%);
+  color: white;
+  justify-content: space-between;
+  height: 9vh;
+  letter-spacing: 0.22em;
+  font-size: 1.2em;
+}
+.select .survey .go b {
+  color: white;
+  font-size: 1em;
+}
+.select .survey .go:hover {
+  translate: 0.4em 0;
+  filter: brightness(1.13);
+}
+.survey.arrival .modes,
+.survey.arrival .sizes button {
+  animation: routeIn 0.4s backwards;
+}
+.survey.arrival .sizes button:nth-child(3) {
+  animation-delay: 0.05s;
+}
+.survey.arrival .sizes button:nth-child(4) {
+  animation-delay: 0.1s;
+}
+.survey.arrival .sizes button:nth-child(5) {
+  animation-delay: 0.15s;
+}
+.survey.arrival .sizes button:nth-child(6) {
+  animation-delay: 0.2s;
+}
+.survey.arrival .go {
+  animation-delay: 0.25s;
+}
+@keyframes routeIn {
+  from {
+    opacity: 0;
+    translate: 2em 0;
+  }
+}
+.select footer {
+  background: #010e36bf;
+  text-align: center;
+}
+#board .flag:after {
+  background: #ff315b;
+  border: 2px solid white;
+  width: 42%;
+  height: auto;
+  aspect-ratio: 1;
+  clip-path: none;
+  transform: translateY(-9%) rotate(-45deg);
+  border-radius: 50% 50% 50% 0;
+  box-shadow: inset 0 0 0 0.08em #ff315b;
+  background: radial-gradient(white 0 23%, #ff2455 25%);
+}
+#board .mine:after {
+  background:
+    radial-gradient(circle at 64% 65%, #ebffff 0 10%, transparent 12%),
+    linear-gradient(45deg, #179fff, #4ffffa);
+  border-radius: 0 55% 55%;
+  transform: rotate(45deg);
+  width: 52%;
+  height: 52%;
+  box-shadow: 0 0 0 1px #d1fdff;
+}
+.game #remaining {
+  font: 700 0.93em "Microsoft YaHei";
+}
+.views section div {
+  gap: 0.4em;
+}
+.views {
+  width: min(88vw, 144vh);
+  max-width: 92vw;
+}
+.views section button {
+  font-size: 0.75em;
+}
+.album {
+  width: 90vw;
+  max-width: 90vw;
+  background: #03154d;
+  color: white;
+  border: 2px solid var(--ice);
+  box-shadow: 0.6em 0.6em #0548ff;
+  padding: 1.65em;
+}
+.album h2 {
+  margin: 0 0 0.75em;
+}
+.album h2 b,
+.album span b {
+  color: var(--ice);
+}
+.album > div {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.8em;
+}
+.album button {
+  padding: 0;
+  overflow: hidden;
+  background: #0937a4;
+  text-align: left;
+  color: white;
+}
+.album img {
+  display: block;
+  aspect-ratio: 16/9;
+  width: 100%;
+  object-fit: cover;
+  transition: scale 0.3s;
+}
+.album button:hover img {
+  scale: 1.06;
+}
+.album span {
+  display: block;
+  padding: 0.55em;
+  font-size: 0.86em;
+}
+.album form {
+  text-align: right;
+  margin-top: 1em;
+}
+.album form button {
+  padding: 0.5em 1.25em;
+}
+.memory section {
+  position: absolute;
+  bottom: 3%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #021547cf;
+  display: flex;
+  gap: 1.5em;
+  align-items: center;
+  color: white;
+  white-space: nowrap;
+  padding: 0.45em;
+  font-size: 0.87em;
+}
+.memory section button {
+  position: static;
+  background: #063fda;
+  color: white;
+}
+.memory.clean section {
+  display: none;
+}
+.memory img {
+  cursor: pointer;
+}
+.game .result.celebration {
+  background:
+    linear-gradient(107deg, #000f46ed 0 34%, #000f4655 51%, transparent 60%),
+    var(--art) 68% 35% / cover;
+  justify-content: flex-start;
+  padding: 0 4%;
+}
+.celebration > div {
+  width: 42%;
+  text-align: left;
+}
+.game .result.celebration b {
+  font-size: 4.2em;
+  transform: skew(-10deg);
+  color: var(--ice);
+}
+.game .result.celebration h2 {
+  padding: 0;
+}
+.game .result.celebration p {
+  margin: 1em 0;
+}
+.game .result.celebration button {
+  margin: 0.35em 0.3em 0.35em 0;
+}
+.game #overlay .hideScore {
+  position: absolute;
+  bottom: 4vh;
+  right: 3vw;
+  background: #01164ac9;
+  color: white;
+  border-left: 0.25em solid var(--ice);
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

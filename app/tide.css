@@ -1,0 +1,666 @@
+/* The map's transit line connects the numbered destinations. */
+main[class] {
+  --ink: #03133e;
+  --night: #020f3a;
+  --ivory: #fff;
+  --peach: #57f6ff;
+  --gold: #62faff;
+  --red: #ff255b;
+  --sea: #084bff;
+  --ice: #59fcff;
+  --slant: polygon(1.65em 0, 100% 0, calc(100% - 1.65em) 100%, 0 100%);
+  animation: none;
+}
+.home {
+  overflow: hidden;
+}
+main.home:before {
+  background: radial-gradient(
+    circle at 7% 10%,
+    #1465ff 0,
+    #0038df 35%,
+    #001575 86%
+  );
+  clip-path: polygon(0 0, 56% 0, 34% 100%, 0 100%);
+}
+main.home:after {
+  display: block;
+  clip-path: polygon(0 31%, 53% 17%, 34% 100%, 0 100%);
+  background:
+    repeating-radial-gradient(
+      ellipse at 0% 115%,
+      transparent 0 24px,
+      #133bca77 25px 26px
+    ),
+    linear-gradient(140deg, #061975, #000a36 47%);
+  z-index: -1;
+}
+.home .sun {
+  z-index: -1;
+  background: linear-gradient(
+    111deg,
+    transparent 48%,
+    #03acff22 48% 70%,
+    transparent 70%
+  );
+}
+.home .sun:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 29%, 61% 10%, 56% 15%, 0 32%);
+  background: var(--ice);
+}
+.home .mast {
+  left: 5%;
+  top: 5%;
+  transform: rotate(-6deg) skew(-8deg);
+  z-index: 1;
+  pointer-events: none;
+}
+.home .mast h1 {
+  font: 1000 min(5.2vw, 8.5vh)/1.05 "Microsoft YaHei";
+  letter-spacing: -0.065em;
+  -webkit-text-stroke: 0.035em;
+  white-space: nowrap;
+  text-shadow: 0.055em 0.065em #04238f;
+}
+.mast h1 span {
+  font-size: 1.48em;
+  color: var(--ice);
+  margin-right: 0.04em;
+}
+.home .kicker {
+  font: 1em poster;
+  letter-spacing: 0.25em;
+  color: white;
+  margin-left: 0.32em;
+}
+.home .edition {
+  display: none;
+}
+.home nav {
+  top: 31%;
+  left: 5%;
+  width: min(37vw, 64vh);
+  gap: 0.95vh;
+  transform: rotate(-4deg);
+  counter-reset: stop;
+}
+.home nav:before {
+  display: none;
+}
+.home nav button:nth-child(n) {
+  height: 8.1vh;
+  padding: 0 2.2em 0 0.9em;
+  gap: 1em;
+  margin: 0;
+  border: none;
+  box-shadow: none;
+  outline: none;
+  transform: skew(-11deg);
+  border-radius: 0;
+  position: relative;
+  justify-content: flex-start;
+  isolation: isolate;
+  font: 900 min(1.93vw, 3.33vh) "Microsoft YaHei";
+  letter-spacing: 0.08em;
+  background: none;
+  color: #f5fcff;
+  transition: translate 0.24s cubic-bezier(0.21, 0.88, 0.23, 1.35);
+  animation: arrive 0.38s cubic-bezier(0.19, 0.92, 0.35, 1) backwards;
+  animation-delay: calc(var(--i) * 38ms);
+  left: calc((2.5 - var(--i)) * 1.4vh);
+}
+.home nav button:nth-child(1) {
+  --i: 0;
+}
+.home nav button:nth-child(2) {
+  --i: 1;
+}
+.home nav button:nth-child(3) {
+  --i: 2;
+}
+.home nav button:nth-child(4) {
+  --i: 3;
+}
+.home nav button:nth-child(5) {
+  --i: 4;
+}
+.home nav button:nth-child(6) {
+  --i: 5;
+}
+.home nav button:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(92deg, #0744ff 72%, #086eff);
+  clip-path: polygon(0 6%, 100% 0, 94% 90%, 0 100%);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.22s;
+}
+.home nav button b {
+  font: 0.95em poster;
+  color: var(--ice);
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.48em;
+}
+.home nav b:before {
+  content: "";
+  width: 0.48em;
+  height: 0.48em;
+  transform: rotate(45deg);
+  background: currentColor;
+}
+.home nav button small {
+  font: 500 0.57em poster;
+  letter-spacing: 0.12em;
+  color: #86caff;
+  margin-left: auto;
+}
+.home nav .unread small,
+.home nav [data-a="journal"] small {
+  font: 700 0.51em "Microsoft YaHei";
+  letter-spacing: 0;
+}
+.home nav button.current:nth-child(n) {
+  translate: 0.65em 0;
+  color: white;
+  background: none;
+  box-shadow: none;
+}
+.home nav button.current:before {
+  transform: scaleX(1);
+}
+.home nav button.current small {
+  color: white;
+}
+.home nav button.current b:before {
+  background: var(--red);
+  outline: 2px solid white;
+}
+.home nav button.current:after {
+  content: "";
+  position: absolute;
+  inset: 91% 4% 0 5%;
+  background: var(--ice);
+  transform: skew(-50deg);
+}
+.home .bar {
+  left: 4%;
+  bottom: 3%;
+  color: #baf6ff;
+}
+main.home .hero {
+  filter: drop-shadow(-0.34vw 0.14vw white) drop-shadow(-0.68vw 0.34vw #0443e2);
+  right: 0;
+  animation: drift 0.6s ease-out;
+}
+.home .greeting {
+  border: 0;
+  left: 52%;
+  bottom: 7%;
+  width: 44%;
+  padding: 1.15em 2.4em 1em;
+  box-shadow: none;
+  background: #001444ec;
+  border-radius: 0;
+  transform: rotate(-2deg);
+  clip-path: polygon(4% 6%, 100% 0, 95% 95%, 0 100%);
+}
+.home .greeting:before {
+  content: "";
+  position: absolute;
+  inset: 0 93% 0 0;
+  background: #26ecff;
+  transform: skew(-17deg) translateX(-38%);
+}
+.home .greeting strong {
+  font: 900 1.2em "Microsoft YaHei";
+}
+.home .greeting .bubble {
+  padding: 0;
+  font-weight: 600;
+}
+.leave,
+.chooseView,
+.openCG {
+  position: absolute;
+  right: 2vw;
+  top: 3.5vh;
+  z-index: 2;
+  font-size: 0.78em;
+  border: none;
+  transform: skew(-10deg);
+  background: var(--night);
+  border-left: 0.4em solid var(--ice);
+  border-radius: 0;
+  color: white;
+}
+.chooseView {
+  right: auto;
+  left: 26vw;
+  top: auto;
+  bottom: 2.2%;
+  background: #0738dc;
+}
+.chooseView b {
+  color: var(--ice);
+}
+.openCG {
+  top: auto;
+  bottom: 5vh;
+}
+.views {
+  background: #061948;
+  color: white;
+  border: 2px solid var(--ice);
+  width: min(76vw, 124vh);
+  padding: 1.7em;
+  box-shadow: 0.48em 0.5em #0551fa;
+}
+.views h2,
+.views h3 {
+  margin: 0 0 0.5em;
+}
+.views h2 b {
+  color: var(--ice);
+}
+.views h3 {
+  font-size: 0.92em;
+}
+.views section div {
+  display: flex;
+  gap: 0.75em;
+  margin-bottom: 1.2em;
+}
+.views section button {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.82em;
+  background: #001035;
+  border: 2px solid transparent;
+  padding: 0.32em 0.32em 0.62em;
+}
+.views button:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  border-color: var(--ice);
+  transform: none;
+  background: #094cf1;
+  color: white;
+}
+.views img,
+.views strong {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 2.35;
+  object-fit: cover;
+  margin-bottom: 0.42em;
+  place-items: center;
+}
+.views strong {
+  font: 2.5em poster;
+  background: repeating-linear-gradient(
+    -55deg,
+    #0646f2 0 13px,
+    #0841d1 13px 25px
+  );
+}
+.views form {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.77em;
+  font-weight: 400;
+}
+.views form button {
+  background: #0857ff;
+}
+.resourcesRow {
+  display: flex;
+  gap: 0.6em;
+}
+.resourcesRow button {
+  flex: 1;
+}
+dialog.memory {
+  padding: 0;
+  border: none;
+  background: #010b2b;
+  max-width: none;
+  max-height: none;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+.memory img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.memory button {
+  position: absolute;
+  top: 3vh;
+  right: 3vw;
+  font-size: 0.8em;
+}
+main.journal.artPage {
+  background-position: 67% 36%;
+}
+main.journal.artPage:before {
+  background: linear-gradient(95deg, #021653b5, transparent 62%);
+  backdrop-filter: none;
+}
+main.journal.artPage:after {
+  display: none;
+}
+.journal .sheet,
+.profile,
+.boardlist {
+  border: 0;
+  border-left: 0.38em solid var(--ice);
+  border-radius: 0;
+  background: #031445ed;
+  box-shadow: 1em 0.68em 0 #074afaac;
+}
+.sheet h2 {
+  font: 900 2em "Microsoft YaHei";
+  transform: skew(-9deg);
+}
+.journal .sheet button {
+  background: #0b3086;
+  margin: 0.36em 0;
+  border: none;
+  min-height: 6.6vh;
+}
+.journal .sheet button:enabled:is(:focus-visible, :hover) {
+  background: var(--ice);
+  border-radius: 0;
+}
+.journal .sheet button:enabled:is(:focus-visible, :hover) small {
+  color: #05186a;
+}
+.journal .sheet button:disabled {
+  opacity: 0.7;
+}
+main.game:before {
+  background: linear-gradient(105deg, #020f43aa 0 67%, #0722ad33 67%);
+  backdrop-filter: none;
+}
+.game .desk {
+  background: linear-gradient(
+    107deg,
+    #02133ceb,
+    #001b6494 85%,
+    transparent 85%
+  );
+  border-right: 2px solid #44e7ff88;
+}
+.game .hud {
+  background: linear-gradient(
+    103deg,
+    #0944ef 0 21%,
+    #021948cc 21% 79%,
+    #084af5 79%
+  );
+  border: none;
+  transform: skew(-9deg);
+  padding: 0 2vw;
+}
+.game .hud b {
+  color: white;
+  font: 1.44em poster;
+  letter-spacing: 0.05em;
+}
+.game .help {
+  color: white;
+  text-shadow: 0 1px 5px navy;
+}
+.game #board {
+  box-shadow:
+    0 0 0 0.2em #010f45,
+    0 0 0 0.27em #51eaff,
+    0 8px 32px #001544b0;
+}
+.game #board :is(.closed, .flag) {
+  background: linear-gradient(137deg, #275acf, #1544ae);
+  border-radius: 0;
+  border-color: #102e81;
+  box-shadow:
+    inset 0 2px #58bbff80,
+    inset 0 -3px #04187466;
+}
+.game #board :is(.closed, .flag):hover {
+  background: #108dec;
+}
+.game aside {
+  background: linear-gradient(
+    170deg,
+    #020f49d4 0 14%,
+    #0332ac33 14% 42%,
+    #032884d9 42% 58%,
+    #020f45ed 58%
+  );
+}
+.game aside .word {
+  background: #0334c6;
+  color: white;
+  font-family: "Microsoft YaHei";
+  transform: skew(-9deg);
+  padding: 0.2em 0.45em;
+  border-left: 0.24em solid var(--ice);
+}
+.game .word button {
+  border: none;
+  border-radius: 0;
+}
+.game #talk,
+.game .result p,
+.spread .bubble {
+  background: white;
+  color: #031346;
+  border-radius: 0;
+  border-left: 0.46em solid var(--ice);
+  font-weight: 600;
+}
+#route progress {
+  accent-color: var(--ice);
+}
+.game .controls button,
+.game #overlay button,
+.profile button,
+.boardlist button {
+  border-radius: 0;
+  border: none;
+  transform: skew(-7deg);
+  background: #0a45e4;
+}
+.game .controls button:is(:hover, :focus-visible),
+.game #overlay button:is(:hover, :focus-visible),
+.profile button:is(.on, :hover, :focus-visible),
+.boardlist button:is(.on, :hover, :focus-visible) {
+  background: var(--ice);
+  color: var(--night);
+}
+.game .result {
+  background:
+    linear-gradient(112deg, #003fff88 0 43%, #000e43ed 43%),
+    var(--view) center/cover;
+}
+.game .result .face,
+.poster[data-mood] {
+  outline: none;
+  border-radius: 0;
+  background: linear-gradient(
+    145deg,
+    transparent 23%,
+    #0756ff 23% 77%,
+    transparent 77%
+  );
+  filter: drop-shadow(-0.28em 0 white);
+}
+.game .result b {
+  color: white;
+  transform: skew(-10deg) rotate(-5deg);
+  text-shadow: 0.08em 0.07em #0452ff;
+  font-size: 4.2em;
+  animation: arrive 0.45s both;
+}
+main:not(.home, .game, .journal, .cast, .film) {
+  background:
+    linear-gradient(114deg, #031342ed 0 55%, #0036efbb 55% 76%, #002679aa 76%),
+    url(art/station.png) center/cover;
+}
+header h1 {
+  background: #053bed;
+  transform: skew(-9deg) rotate(-3deg);
+  border: none;
+  border-radius: 0;
+  border-left: 0.3em solid var(--ice);
+}
+header button,
+.select .sizes button,
+.select .modes button,
+.paper,
+.settings .paper button {
+  border: none;
+  border-radius: 0;
+}
+.select .sizes button,
+.select .modes button {
+  transform: skew(-7deg);
+}
+.settings button:is(.on, :hover) {
+  background: #7aefff;
+}
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: -3em 0;
+  }
+}
+@keyframes drift {
+  from {
+    translate: 3vw 0;
+    opacity: 0.3;
+  }
+}
+@media (max-aspect-ratio: 3/2) {
+  .home .mast {
+    top: 8%;
+  }
+  .home nav {
+    width: 37vw;
+  }
+  .home nav button:nth-child(n) {
+    gap: 0.5em;
+  }
+  .home nav:before {
+    left: 0;
+  }
+  .home .greeting {
+    left: 51%;
+    width: 48%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+.home .flight {
+  position: absolute;
+  top: 14%;
+  right: -28%;
+  width: 29%;
+  overflow: visible;
+  animation: arrive 0.75s backwards;
+}
+.home nav button:nth-child(n) {
+  letter-spacing: 0.055em;
+}
+.home nav button:not(:last-child) b:after {
+  content: "";
+  position: absolute;
+  left: 1.09em;
+  top: 59%;
+  width: 1.4px;
+  height: 7.9vh;
+  background: #55ecff99;
+  pointer-events: none;
+}
+.home nav button.current b:after {
+  opacity: 0;
+}
+.home nav button.current span {
+  font-size: 1.18em;
+  letter-spacing: 0.09em;
+}
+.home nav button.current b {
+  color: white;
+}
+.home .chooseView {
+  font-size: 0.7em;
+}
+.wipe {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  background: linear-gradient(
+    112deg,
+    transparent 41%,
+    #0ef 41% 43%,
+    #083aff 43% 57%,
+    transparent 57%
+  );
+  transform: translateX(100%);
+  animation: cross 0.32s cubic-bezier(0.35, 0.2, 0.24, 1) both;
+  pointer-events: none;
+}
+@keyframes cross {
+  from {
+    transform: translateX(-95%);
+  }
+  to {
+    transform: translateX(95%);
+  }
+}
+.home .chooseView:hover b {
+  color: var(--ink);
+}
+.game aside .face {
+  filter: drop-shadow(-2px 0 #fff);
+}
+.game .result .face {
+  animation: drift 0.45s ease-out;
+}
+.game #overlay:has(.result) {
+  overflow: hidden;
+}
+.journal .sheet,
+.cast .profile,
+.game aside .word {
+  animation: arrive 0.35s ease-out;
+}
+.home .greeting {
+  animation: drift 0.38s 0.15s both;
+}
+@media (max-aspect-ratio: 3/2) {
+  .home nav button:nth-child(n) {
+    padding-right: 1.6em;
+  }
+  .home .flight {
+    right: -25%;
+    width: 28%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
